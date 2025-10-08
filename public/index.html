@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a5f3f" />
+    <meta name="description" content="Swasth Sathi - Your Medical Companion" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Swasth Sathi</title>
+    <style>
+      /* Hide ElevenLabs watermark and add custom branding */
+      elevenlabs-convai::part(watermark),
+      elevenlabs-convai [class*="watermark"],
+      elevenlabs-convai [class*="branding"],
+      elevenlabs-convai [class*="powered-by"] {
+        display: none !important;
+      }
+      
+      /* Add custom Swasth Sathi branding */
+      elevenlabs-convai::after {
+        content: "Design and Develop by Swasth Sathi";
+        position: absolute;
+        bottom: 5px;
+        right: 10px;
+        font-size: 10px;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        background: rgba(26, 95, 63, 0.9);
+        padding: 4px 8px;
+        border-radius: 4px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        border: 1px solid #1a5f3f;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- ElevenLabs ConvAI Widget -->
+    <elevenlabs-convai agent-id="agent_7301k723t38vf95t9f1jmpd6vws6"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at center, #1a5f3f 0%, #0f2027 50%, #203a43 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.medical-icon {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  z-index: 1;
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.8));
+  }
+}
+
+.splash-content {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.logo-container {
+  margin-bottom: 24px;
+}
+
+.logo-icon {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  backdrop-filter: blur(20px);
+  border: 3px solid rgba(74, 222, 128, 0.3);
+  color: white;
+  box-shadow: 
+    0 8px 32px rgba(74, 222, 128, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(74, 222, 128, 0.1);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 
+      0 8px 32px rgba(74, 222, 128, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 60px rgba(74, 222, 128, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 8px 32px rgba(74, 222, 128, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 0 80px rgba(74, 222, 128, 0.3);
+  }
+}
+
+.app-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 48px;
+  font-weight: 400;
+}
+
+.loading-container {
+  width: 300px;
+  margin: 0 auto;
+}
+
+.loading-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #10b981, #06d6a0);
+  border-radius: 2px;
+  box-shadow: 
+    0 0 20px rgba(74, 222, 128, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: progressGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes progressGlow {
+  from {
+    box-shadow: 
+      0 0 20px rgba(74, 222, 128, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  to {
+    box-shadow: 
+      0 0 30px rgba(74, 222, 128, 1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+.loading-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.floating-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floating-pill {
+  position: absolute;
+  top: 20%;
+  right: 20%;
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: 30%;
+  left: 15%;
+  font-size: 2.5rem;
+  opacity: 0.8;
+}
+
+.floating-syringe {
+  position: absolute;
+  top: 60%;
+  right: 10%;
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 2.5rem;
+  }
+  
+  .app-subtitle {
+    font-size: 1rem;
+  }
+  
+  .loading-container {
+    width: 250px;
+  }
+  
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .floating-pill,
+  .floating-heart,
+  .floating-syringe {
+    font-size: 1.5rem;
+  }
+}
