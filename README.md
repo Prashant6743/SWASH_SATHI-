@@ -112,40 +112,6 @@ src/
 - Emergency contact access
 - Responsive bottom navigation
 
-## Color Palette
-
-- **Primary Green**: `#1a5f3f`
-- **Secondary Green**: `#2d8f5f`
-- **Accent Green**: `#10b981`
-- **Medical Blue**: `#0ea5e9`
-- **Medical Red**: `#ef4444`
-- **Light Gray**: `#f8fafc`
-
-## Available Scripts
-
-- `npm start` - Runs the app in development mode
-- `npm build` - Builds the app for production
-- `npm test` - Launches the test runner
-- `npm eject` - Ejects from Create React App
-
-## Future Enhancements
-
-- [ ] Backend integration for data persistence
-- [ ] Real-time health monitoring integration
-- [ ] Telemedicine video calling
-- [ ] AI-powered health insights
-- [ ] Prescription management
-- [ ] Health report generation
-- [ ] Multi-language support
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
