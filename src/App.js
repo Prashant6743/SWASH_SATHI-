@@ -7,6 +7,8 @@ import HomePage from './components/HomePage';
 import EventsPage from './components/EventsPage';
 import HospitalFinder from './components/HospitalFinder';
 import FooterNavigation from './components/FooterNavigation';
+import ConvAIWidget from './components/ConvAIWidget';
+import ErrorBoundary from './components/ErrorBoundary';
 import './App.css';
 
 // Component to handle footer navigation logic
@@ -14,12 +16,30 @@ const AppContent = ({ isSignedUp, setIsSignedUp }) => {
   const location = useLocation();
   const [userProfile, setUserProfile] = useState(null);
   const [showProfile, setShowProfile] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   
   useEffect(() => {
     const savedProfile = localStorage.getItem('userProfile');
     if (savedProfile) {
       setUserProfile(JSON.parse(savedProfile));
     }
+    
+    // Listen for profile open/close events
+    const handleProfileOpen = () => {
+      setIsProfileOpen(true);
+    };
+    
+    const handleProfileClose = () => {
+      setIsProfileOpen(false);
+    };
+    
+    window.addEventListener('openProfile', handleProfileOpen);
+    window.addEventListener('closeProfile', handleProfileClose);
+    
+    return () => {
+      window.removeEventListener('openProfile', handleProfileOpen);
+      window.removeEventListener('closeProfile', handleProfileClose);
+    };
   }, [isSignedUp]);
   
   const handleLogout = () => {
@@ -42,7 +62,7 @@ const AppContent = ({ isSignedUp, setIsSignedUp }) => {
     }, 100);
   };
   
-  const showFooter = isSignedUp && !location.pathname.includes('/signup');
+  const showFooter = isSignedUp && !location.pathname.includes('/signup') && !isProfileOpen;
   
   return (
     <>
@@ -66,7 +86,7 @@ const AppContent = ({ isSignedUp, setIsSignedUp }) => {
             path="/home" 
             element={
               isSignedUp ? 
-              <HomePage /> : 
+              <ErrorBoundary><HomePage /></ErrorBoundary> : 
               <Navigate to="/signup" replace />
             } 
           />
@@ -96,6 +116,9 @@ const AppContent = ({ isSignedUp, setIsSignedUp }) => {
           onProfileClick={handleProfileClick}
         />
       )}
+      
+      {/* ConvAI Widget - Only show when user is signed up */}
+      {isSignedUp && <ConvAIWidget />}
     </>
   );
 };

@@ -1,0 +1,570 @@
+/* Global override to ensure profile appears above everything */
+body.profile-open {
+  overflow: hidden !important;
+}
+
+body.profile-open * {
+  pointer-events: none;
+}
+
+body.profile-open .profile-page-overlay,
+body.profile-open .profile-page-overlay * {
+  pointer-events: auto;
+}
+
+/* Force header and other elements to lower z-index when profile is open */
+body.profile-open .simple-header,
+body.profile-open .header-container,
+body.profile-open .footer-navigation,
+body.profile-open .nav-container,
+body.profile-open header,
+body.profile-open nav,
+body.profile-open .header,
+body.profile-open [class*="header"],
+body.profile-open [class*="nav"] {
+  z-index: 1 !important;
+  position: relative !important;
+  transform: none !important;
+}
+
+/* Add smooth transition for ConvAI widget */
+elevenlabs-convai,
+#swasth-convai-widget {
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+}
+
+/* Hide ElevenLabs ConvAI widget when profile is open */
+body.profile-open elevenlabs-convai,
+body.profile-open #swasth-convai-widget,
+body.profile-open [id*="convai"],
+body.profile-open [class*="convai"],
+body.profile-open [class*="elevenlabs"],
+body.profile-open [data-convai],
+body.profile-open [data-elevenlabs] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-9999px) !important;
+}
+
+/* Profile Page Styles */
+.profile-page-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 2147483647 !important; /* Maximum possible z-index value */
+  display: flex;
+  align-items: flex-end; /* Align to bottom for slide-up effect */
+  justify-content: center;
+  padding: 0 0 20px 0; /* Add 20px space at bottom for nav bar */
+  overflow: hidden; /* Hide overflow during animation */
+  /* Prevent background scrolling */
+  overscroll-behavior: contain;
+  /* Ensure it appears above all elements */
+  isolation: isolate;
+  /* Force hardware acceleration and new stacking context */
+  transform: translate3d(0, 0, 999px) !important;
+  will-change: transform, opacity;
+  /* Ensure it's rendered on top */
+  contain: layout style paint;
+  /* Force new layer and stacking context */
+  -webkit-transform: translate3d(0, 0, 999px) !important;
+  -moz-transform: translate3d(0, 0, 999px) !important;
+  -ms-transform: translate3d(0, 0, 999px) !important;
+  /* Additional isolation properties */
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.profile-page {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+  backdrop-filter: blur(25px);
+  border-radius: 24px 24px 0 0; /* Rounded top corners only */
+  width: 100%;
+  max-width: 100%;
+  height: 85vh; /* Take up most of the viewport with space for nav */
+  max-height: 85vh;
+  margin: 0;
+  box-shadow: 0 -25px 60px rgba(26, 95, 63, 0.15), 0 -10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(26, 95, 63, 0.1);
+  border-bottom: none;
+  font-family: 'Inter', sans-serif;
+  /* Ensure proper scrolling within the component */
+  position: relative !important;
+  display: flex;
+  flex-direction: column;
+  /* Ensure profile page is above everything */
+  z-index: 2147483646 !important;
+  transform: translate3d(0, 0, 998px) !important;
+  /* Force rendering on top layer */
+  contain: layout style paint;
+  /* Additional stacking context properties */
+  -webkit-transform: translate3d(0, 0, 998px) !important;
+  position: relative !important;
+  /* Enable internal scrolling */
+  overflow: hidden;
+}
+
+/* Header Section */
+.profile-header {
+  padding: 32px;
+  border-bottom: 2px solid rgba(26, 95, 63, 0.1);
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  background: rgba(26, 95, 63, 0.1);
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  color: #1a5f3f;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(26, 95, 63, 0.2);
+  transform: translateX(-2px);
+}
+
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: 60px;
+}
+
+.profile-avatar-large {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #1a5f3f 0%, #22c55e 50%, #16a34a 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 36px;
+  box-shadow: 0 12px 30px rgba(26, 95, 63, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  border: 4px solid white;
+}
+
+.profile-initials-large {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.avatar-edit-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  background: #1a5f3f;
+  border: 3px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.avatar-edit-button:hover {
+  background: #16a34a;
+  transform: scale(1.1);
+}
+
+.profile-header-info h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a5f3f;
+  letter-spacing: -0.5px;
+}
+
+.profile-header-info p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.profile-actions {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+}
+
+.edit-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1a5f3f 0%, #22c55e 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(26, 95, 63, 0.3);
+}
+
+.edit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 95, 63, 0.4);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.cancel-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+  background: rgba(239, 68, 68, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(26, 95, 63, 0.1);
+  background: rgba(26, 95, 63, 0.02);
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 20px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  position: relative;
+}
+
+.tab-button:hover {
+  background: rgba(26, 95, 63, 0.05);
+  color: #1a5f3f;
+}
+
+.tab-button.active {
+  color: #1a5f3f;
+  border-bottom-color: #1a5f3f;
+  background: rgba(26, 95, 63, 0.08);
+}
+
+/* Content */
+.profile-content {
+  padding: 32px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.profile-section {
+  margin-bottom: 32px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a5f3f;
+  margin-bottom: 4px;
+}
+
+.profile-input {
+  padding: 16px;
+  border: 2px solid rgba(26, 95, 63, 0.1);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.profile-input:focus {
+  outline: none;
+  border-color: #1a5f3f;
+  box-shadow: 0 0 0 3px rgba(26, 95, 63, 0.1);
+  background: white;
+}
+
+.profile-input:disabled {
+  background: rgba(248, 250, 252, 0.8);
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.profile-input::placeholder {
+  color: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-page-overlay {
+    padding: 0 0 15px 0; /* Smaller space on mobile */
+    align-items: flex-end;
+  }
+  
+  .profile-page {
+    border-radius: 20px 20px 0 0;
+    margin: 0;
+    width: 100%;
+    height: 80vh; /* Smaller height on mobile for nav space */
+    max-height: 80vh;
+  }
+  
+  .profile-header {
+    padding: 20px 16px;
+  }
+  
+  .profile-avatar-section {
+    flex-direction: column;
+    text-align: center;
+    margin-left: 0;
+    margin-top: 40px;
+    gap: 16px;
+  }
+  
+  .profile-avatar-large {
+    width: 80px;
+    height: 80px;
+    font-size: 28px;
+  }
+  
+  .profile-actions {
+    position: static;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .back-button {
+    top: 16px;
+    left: 16px;
+  }
+  
+  .profile-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .profile-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .tab-button {
+    padding: 16px 20px;
+    white-space: nowrap;
+    min-width: 120px;
+  }
+  
+  .profile-content {
+    padding: 20px 16px;
+    flex: 1;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .profile-input {
+    padding: 14px;
+    font-size: 16px;
+    /* Prevent zoom on iOS */
+    transform: scale(1);
+  }
+  
+  .edit-button,
+  .save-button,
+  .cancel-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .profile-page-overlay {
+    padding: 0 0 10px 0; /* Even smaller space on very small screens */
+  }
+  
+  .profile-page {
+    margin: 0;
+    width: 100%;
+    height: 75vh; /* More conservative height for small screens */
+    max-height: 75vh;
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .profile-header {
+    padding: 16px 12px;
+  }
+  
+  .profile-content {
+    padding: 16px 12px;
+  }
+  
+  .form-grid {
+    gap: 12px;
+  }
+  
+  .tab-button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .profile-page-overlay {
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+  
+  .profile-page {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.95) 100%);
+    border: 1px solid rgba(26, 95, 63, 0.2);
+  }
+  
+  .profile-header {
+    border-bottom: 2px solid rgba(26, 95, 63, 0.2);
+  }
+  
+  .profile-header-info h2 {
+    color: #22c55e;
+  }
+  
+  .profile-header-info p {
+    color: #94a3b8;
+  }
+  
+  .profile-tabs {
+    background: rgba(26, 95, 63, 0.05);
+    border-bottom: 1px solid rgba(26, 95, 63, 0.2);
+  }
+  
+  .tab-button {
+    color: #94a3b8;
+  }
+  
+  .tab-button:hover {
+    background: rgba(26, 95, 63, 0.1);
+    color: #22c55e;
+  }
+  
+  .tab-button.active {
+    color: #22c55e;
+    border-bottom-color: #22c55e;
+    background: rgba(26, 95, 63, 0.15);
+  }
+  
+  .form-group label {
+    color: #22c55e;
+  }
+  
+  .profile-input {
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid rgba(26, 95, 63, 0.2);
+    color: #cbd5e1;
+  }
+  
+  .profile-input:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    background: rgba(30, 41, 59, 0.9);
+  }
+  
+  .profile-input:disabled {
+    background: rgba(15, 23, 42, 0.8);
+    color: #64748b;
+  }
+  
+  .back-button {
+    background: rgba(26, 95, 63, 0.15);
+    color: #22c55e;
+  }
+  
+  .back-button:hover {
+    background: rgba(26, 95, 63, 0.25);
+  }
+}

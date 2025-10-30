@@ -3,17 +3,16 @@ import { motion } from 'framer-motion';
 import Particles from 'react-particles';
 import { loadSlim } from 'tsparticles-slim';
 import { 
-  Stethoscope, 
   Heart, 
+  Stethoscope, 
   Pill, 
   Syringe, 
   Activity, 
-  Cross,
+  Plus,
   Shield,
   Thermometer
 } from 'lucide-react';
 import './SplashScreen.css';
-
 const SplashScreen = () => {
   const particlesInit = useCallback(async engine => {
     await loadSlim(engine);
@@ -29,7 +28,7 @@ const SplashScreen = () => {
     { Icon: Pill, delay: 0.4, position: { top: '45%', left: '8%' } },
     { Icon: Syringe, delay: 0.6, position: { top: '35%', right: '12%' } },
     { Icon: Activity, delay: 0.8, position: { bottom: '30%', left: '12%' } },
-    { Icon: Cross, delay: 1.0, position: { bottom: '25%', right: '10%' } },
+    { Icon: Plus, delay: 1.0, position: { bottom: '25%', right: '10%' } },
     { Icon: Shield, delay: 1.2, position: { top: '60%', left: '15%' } },
     { Icon: Thermometer, delay: 1.4, position: { bottom: '40%', right: '18%' } }
   ];
@@ -150,7 +149,7 @@ const SplashScreen = () => {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <div className="logo-icon">
-            <Cross size={48} />
+            <Plus size={48} style={{ transform: 'rotate(45deg)' }} />
           </div>
         </motion.div>
 

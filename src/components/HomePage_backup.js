@@ -38,7 +38,7 @@ import {
   Headphones,
   Smartphone,
   LogOut,
-  Cross
+  Plus
 } from 'lucide-react';
 import './HomePage.css';
 

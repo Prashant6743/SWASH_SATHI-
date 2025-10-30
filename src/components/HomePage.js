@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import Particles from 'react-particles';
 import { loadSlim } from 'tsparticles-slim';
@@ -7,6 +7,7 @@ import realTimeDataService from '../services/realTimeDataService';
 import tempDataStorage from '../utils/tempDataStorage';
 import MedicalChatbot from './MedicalChatbot';
 import AboutUs from './AboutUs';
+import ProfilePage from './ProfilePage';
 import { 
   Heart, 
   Activity, 
@@ -25,18 +26,13 @@ import {
   MessageCircle,
   Bot,
   Zap,
-  Users,
-  Edit,
-  Save,
-  X,
-  Cross
+  Users
 } from 'lucide-react';
 import './HomePage.css';
 
 const HomePage = () => {
   const [userProfile, setUserProfile] = useState(null);
   const [showProfile, setShowProfile] = useState(false);
-  const [editingProfile, setEditingProfile] = useState(false);
   const [profileData, setProfileData] = useState({});
   const [realTimeHealthStats, setRealTimeHealthStats] = useState(null);
   const [weatherData, setWeatherData] = useState(null);
@@ -226,10 +222,10 @@ const HomePage = () => {
     }
   ];
 
-  const handleProfileSave = () => {
-    localStorage.setItem('userProfile', JSON.stringify(profileData));
-    setUserProfile(profileData);
-    setEditingProfile(false);
+  const handleProfileUpdate = (updatedProfile) => {
+    localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
+    setUserProfile(updatedProfile);
+    setProfileData(updatedProfile);
   };
 
   const handleWhatsAppDemo = () => {
@@ -341,7 +337,7 @@ const HomePage = () => {
             transition={{ type: "spring", stiffness: 300 }}
           >
             <div className="logo-circle">
-              <Cross size={20} />
+              <Plus size={20} style={{ transform: 'rotate(45deg)' }} />
             </div>
             <span className="brand-text">Swasthya Sathi</span>
           </motion.div>
@@ -588,128 +584,16 @@ const HomePage = () => {
             </div>
           </motion.section>
 
-          {/* Profile Modal */}
-          {showProfile && (
-            <motion.div 
-              className="profile-modal-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              onClick={() => setShowProfile(false)}
-            >
-              <motion.div 
-                className="profile-modal"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="profile-header">
-                  <h2>My Profile</h2>
-                  <div className="profile-actions">
-                    {editingProfile ? (
-                      <>
-                        <button className="btn-save" onClick={handleProfileSave}>
-                          <Save size={16} />
-                          Save
-                        </button>
-                        <button className="btn-cancel" onClick={() => setEditingProfile(false)}>
-                          <X size={16} />
-                          Cancel
-                        </button>
-                      </>
-                    ) : (
-                      <button className="btn-edit" onClick={() => setEditingProfile(true)}>
-                        <Edit size={16} />
-                        Edit
-                      </button>
-                    )}
-                    <button className="btn-close" onClick={() => setShowProfile(false)}>
-                      <X size={16} />
-                    </button>
-                  </div>
-                </div>
-                
-                <div className="profile-content">
-                  {userProfile ? (
-                    <div className="profile-sections">
-                      <div className="profile-section">
-                        <h3>Personal Information</h3>
-                        <div className="profile-fields">
-                          <div className="field-group">
-                            <label>Name:</label>
-                            {editingProfile ? (
-                              <input 
-                                type="text" 
-                                value={profileData.firstName || ''}
-                                onChange={(e) => setProfileData({...profileData, firstName: e.target.value})}
-                              />
-                            ) : (
-                              <span>{userProfile.firstName} {userProfile.lastName}</span>
-                            )}
-                          </div>
-                          <div className="field-group">
-                            <label>Email:</label>
-                            {editingProfile ? (
-                              <input 
-                                type="email" 
-                                value={profileData.email || ''}
-                                onChange={(e) => setProfileData({...profileData, email: e.target.value})}
-                              />
-                            ) : (
-                              <span>{userProfile.email}</span>
-                            )}
-                          </div>
-                          <div className="field-group">
-                            <label>Phone:</label>
-                            {editingProfile ? (
-                              <input 
-                                type="tel" 
-                                value={profileData.phone || ''}
-                                onChange={(e) => setProfileData({...profileData, phone: e.target.value})}
-                              />
-                            ) : (
-                              <span>{userProfile.phone}</span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="profile-section">
-                        <h3>Health Information</h3>
-                        <div className="profile-fields">
-                          <div className="field-group">
-                            <label>Blood Group:</label>
-                            <span>{userProfile.bloodGroup}</span>
-                          </div>
-                          <div className="field-group">
-                            <label>Height:</label>
-                            <span>{userProfile.height} cm</span>
-                          </div>
-                          <div className="field-group">
-                            <label>Weight:</label>
-                            <span>{userProfile.weight} kg</span>
-                          </div>
-                          <div className="field-group">
-                            <label>Allergies:</label>
-                            <span>
-                              {userProfile.allergies?.map(a => a.label).join(', ') || 'None'}
-                            </span>
-                          </div>
-                          <div className="field-group">
-                            <label>Medications:</label>
-                            <span>
-                              {userProfile.medications?.map(m => m.label).join(', ') || 'None'}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <p>No profile data available. Please complete registration.</p>
-                  )}
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
+          {/* Profile Page */}
+          <AnimatePresence>
+            {showProfile && (
+              <ProfilePage 
+                userProfile={userProfile}
+                onUpdateProfile={handleProfileUpdate}
+                onClose={() => setShowProfile(false)}
+              />
+            )}
+          </AnimatePresence>
         </div>
       </main>
 
